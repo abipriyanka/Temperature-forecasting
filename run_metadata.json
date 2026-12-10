@@ -1,0 +1,38 @@
+{
+  "data_label": "Original Chennai dataset",
+  "source_file": "Chennai_1990_2022_Madras (1).csv",
+  "sha256": "7ac109356c6d9951bdd566391e69e2beab041bac3cba2faebfffa282891208cb",
+  "first_month": "1990-01-01",
+  "last_month": "2022-07-01",
+  "months": 391,
+  "missing_months": 0,
+  "coverage_threshold": 0.8,
+  "selected_model": "sarima_111_111",
+  "selection_metric": "MAE",
+  "interval_nominal_coverage": 0.9,
+  "interval_radius_c": {
+    "sarima_111_111": 1.0899534523707182,
+    "seasonal_naive": 1.2333333333333343
+  },
+  "quick_mode": false,
+  "origins": {
+    "tuning": [
+      "2011-07-01",
+      "2012-07-01",
+      "2013-07-01",
+      "2014-07-01",
+      "2015-07-01"
+    ],
+    "calibration": [
+      "2016-07-01",
+      "2017-07-01",
+      "2018-07-01",
+      "2019-07-01"
+    ],
+    "holdout": [
+      "2020-07-01",
+      "2021-07-01"
+    ]
+  },
+  "final_fit_warning": ""
+}

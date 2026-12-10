@@ -1,0 +1,13 @@
+series,test,statistic,p_value,lags,note
+level,ADF,-3.5121094442563425,0.007681489977139867,14,
+level,KPSS,0.02189220613949564,0.1,6,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is greater than the p-value returned.
+"
+first_difference,ADF,-5.9466502377692665,2.1961453489775564e-07,13,
+first_difference,KPSS,0.009696850661720028,0.1,4,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is greater than the p-value returned.
+"
+seasonal_difference,ADF,-5.760553731313495,5.685564267576916e-07,12,
+seasonal_difference,KPSS,0.034364632578329814,0.1,6,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is greater than the p-value returned.
+"
