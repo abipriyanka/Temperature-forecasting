@@ -44,89 +44,9 @@ The actual timeline is:
 
 Each fold forecasts 12 months from its origin. 
 
-## Repository structure
 
-```text
-chennai-temperature-forecasting-advanced/
-├── README.md
-├── requirements.txt
-├── .gitignore
-├── .github/workflows/tests.yml
-├── data/README.md
-├── docs/METHODOLOGY.md
-├── docs/RESULTS.md
-├── temperature_forecasting/
-│   ├── __init__.py
-│   ├── data.py
-│   ├── models.py
-│   ├── evaluation.py
-│   ├── run.py
-│   └── demo.py
-├── tests/test_forecasting.py
-└── results/                  # verified summary metrics and plots
-```
 
-## Getting started
 
-Python 3.11 or 3.12 is recommended. Open a terminal in the repository root.
-
-```bash
-python -m venv .venv
-```
-
-Activate on Windows PowerShell:
-
-```powershell
-.\.venv\Scripts\Activate.ps1
-```
-
-On macOS/Linux:
-
-```bash
-source .venv/bin/activate
-```
-
-Install dependencies:
-
-```bash
-python -m pip install -r requirements.txt
-```
-
-Place the original `Chennai_1990_2022_Madras.csv` in `data/`. The input must contain `time` and `tavg` columns; dates may use DD-MM-YYYY or ISO YYYY-MM-DD. See [data notes](data/README.md) for provenance requirements. Run:
-
-```bash
-python -m temperature_forecasting.run --data data/Chennai_1990_2022_Madras.csv --output outputs/chennai --data-label "Original Chennai dataset"
-```
-
-The default run compares all 16 configurations. Add `--quick` for a smaller seven-model run. The model is selected independently in each run; quick-mode results should not be represented as a full comparison. To change the coverage threshold, use `--coverage 0.9` (choose before examining model results).
-
-### Reproduce a smoke test without the dataset
-
-```bash
-python -m temperature_forecasting.demo --output data/synthetic.csv
-python -m temperature_forecasting.run --data data/synthetic.csv --output outputs/synthetic --quick --data-label "SYNTHETIC - NOT CHENNAI OBSERVATIONS"
-python -m unittest discover -s tests -v
-```
-
-Synthetic observations are for software verification only, not evidence about Chennai.
-
-## Outputs
-
-Published summary tables and plots are in `results/`. Raw source data and observation-level outputs are not included because the redistribution licence is unverified. The full run generates all of the following locally.
-
-| File | Contents |
-|---|---|
-| `monthly_quality.csv` | Observed days, calendar days, coverage and eligible months |
-| `history.png`, `seasonal_profile.png`, `stl.png` | Initial-training exploratory plots |
-| `stationarity.csv`, `acf_pacf_*.png` | Unit-root/stationarity diagnostics and dependence plots |
-| `tuning_metrics.csv`, `tuning_predictions.csv` | Candidate ranking and validation forecasts |
-| `fit_log.csv` | Warnings and failed model fits |
-| `calibration_predictions.csv` | Predictions used to calibrate intervals |
-| `holdout_metrics.csv`, `holdout_by_horizon.csv` | Independent rolling-origin test results |
-| `holdout_forecasts.png`, `holdout_predictions.csv` | Actuals, predictions and intervals |
-| `future_forecast.csv` | Twelve monthly point and interval forecasts after the final observed study month |
-| `residual_ljung_box.csv`, `residual_acf.png` | Residual checks when the final fitted model exposes residuals |
-| `run_metadata.json` | Data fingerprint, exact dates, selected model and calibration radius |
 
 ## Findings and limitations
 
