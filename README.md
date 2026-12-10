@@ -10,7 +10,7 @@ The complete analysis was run on the original supplied CSV: 11,894 daily records
 
 SARIMA (1,1,1)(1,1,1,12) had the lowest tuning MAE of 0.437°C. Fifteen of the 16 candidate configurations completed all five tuning folds; one SARIMA configuration was excluded after a convergence failure.
 
-![Validation mean absolute error](results/validation_mae.png)
+
 
 | Independent holdout metric | SARIMA | Seasonal naïve |
 |---|---:|---:|
@@ -23,7 +23,7 @@ SARIMA (1,1,1)(1,1,1,12) had the lowest tuning MAE of 0.437°C. Fifteen of the 1
 
 The selected model reduced holdout MAE by 10.8% versus seasonal naïve, but both models overestimated temperatures and the nominal 90% intervals undercovered substantially. The improvement is modest; forecast uncertainty is not reliably calibrated. All seven local unit tests passed.
 
-![Training seasonal profile](results/seasonal_profile.png)
+
 
 ## Research design
 
@@ -42,7 +42,7 @@ The actual timeline is:
 | Calibration | Aug 2016 – Jul 2020 | Estimate interval radius |
 | Holdout | Aug 2020 – Jul 2022 | Evaluate locked model and baseline |
 
-Each fold forecasts 12 months from its origin. Exact dates are in [run metadata](results/run_metadata.json).
+Each fold forecasts 12 months from its origin. 
 
 ## Repository structure
 
@@ -134,9 +134,8 @@ The original exploratory report described a pronounced annual cycle, with averag
 
 Monthly means are not daily extremes, and an estimated interval is not a weather warning. The analysis is univariate, so it does not account directly for monsoon conditions, humidity, urbanisation or climate drivers. A short holdout limits precision in the estimated error and coverage. Calibrated intervals pool absolute errors across horizons and depend on historical error stability; temporal dependence prevents a distribution-free coverage guarantee. A more complex model is not necessarily better than climatology.
 
-See [methodology](docs/METHODOLOGY.md) and [empirical results](docs/RESULTS.md).
 
-## References
+
 
 - Hyndman, R.J. and Athanasopoulos, G. *Forecasting: Principles and Practice*, 3rd ed. [OTexts](https://otexts.com/fpp3/).
 - Cleveland et al. (1990). STL: A Seasonal-Trend Decomposition Procedure Based on Loess. *Journal of Official Statistics*, 6(1), 3–73.
